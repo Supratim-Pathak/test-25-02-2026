@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql
+    restart: always         # Optional: sets the user's password
+    ports:
+      - "3306:3306" # Maps port 3306 on your host to the container
+    volumes:
+      - mysql_data:/var/lib/mysql # Persists data to a Docker volume
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: always
+    ports:
+      - "8080:80" # Maps port 8080 on your host to the container
+    environment:
+      PMA_HOST: db                  # This must match the name of the MySQL service
+      MYSQL_ROOT_PASSWORD: your_root_password # Use the same root password as the MySQL service
+    depends_on:
+      - db # Ensures the database container starts first
+
+volumes:
+  mysql_data: # Defines the volume for data persistence

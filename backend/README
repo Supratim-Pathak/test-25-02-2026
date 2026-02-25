@@ -1,0 +1,54 @@
+STARTUP
+
+   STEP1: 
+-- THE DATABASE IS CREATED USING DOCKER CONTAINER, TO START RUN THE FOLLOWING CONMMAND
+
+    docker-compose up -d 
+    
+    Step2: 
+    username: root
+    password:  your_root_password 
+    -- Create a database named: Test
+    Database mounts on 8080:80
+    Database url:
+    -- http://localhost:8080/
+    Step3: 
+
+    npm start 
+
+-- // ORDER ROUTE (POST)
+
+-- http://localhost:3000/orders
+
+    -- BODY
+        -- {
+        --     "customer_email": "a@b.com",
+        --     "items": [
+        --         { "product_id": 1, "qty": 2 },
+        --         { "product_id": 3, "qty": 1 }
+        --     ]
+        -- }
+-- // PRODUCT ROUTE (GET)
+
+    -- http://localhost:3000/products
+
+-- // REPORT (GET)
+
+    -- http://localhost:3000/reports/orders
+
+
+----------QUERY--------------
+
+-- SELECT 
+--     p.id AS product_id,
+--     p.name,
+--     SUM(oi.qty) AS sold_qty
+-- FROM order_items oi
+-- JOIN orders o ON oi.order_id = o.id
+-- JOIN products p ON oi.product_id = p.id
+-- WHERE o.status = 'PLACED'
+--   AND o.created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
+-- GROUP BY p.id, p.name
+-- ORDER BY sold_qty DESC
+-- LIMIT 3;
+
